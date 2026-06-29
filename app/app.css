@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* In Tailwind v4, if you want class-based ('selector') dark mode, 
+  you just map the dark variant to the .dark class like this:
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body {
+  /* This ensures the scrollbars and browser defaults match the theme */
+  color-scheme: light dark;
+
+  @apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-50;
+}
