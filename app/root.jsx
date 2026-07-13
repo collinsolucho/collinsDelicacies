@@ -10,6 +10,13 @@ import {
 import "./app.css";
 import { useEffect, useState } from "react";
 
+import { registerSW } from "virtual:pwa-register";
+
+// Automatically register service worker and handle updates silently
+if (typeof window !== "undefined") {
+  registerSW({ immediate: true });
+}
+
 export const links = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
