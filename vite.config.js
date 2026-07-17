@@ -9,13 +9,9 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
-      // injectRegister: "inline", // <--- ADD THIS LINE TO FORCE REGISTRATION
-      includeAssets: [
-        "favicon.ico",
-        "cell-svgrepo-com.svg",
-        "gene-sequence-svgrepo-com.svg",
-        "genetic-data-svgrepo-com(1).svg",
-      ],
+      injectRegister: "script",
+      outDir: "build/client",
+      includeAssets: ["favicon.svg", "pwa-192x192.svg", "pwa-512x512.svg"],
       manifest: {
         name: "Collins Delicacies",
         short_name: "Collins",
@@ -25,30 +21,36 @@ export default defineConfig({
         display: "standalone",
         orientation: "portrait",
         start_url: "/",
+        scope: "/",
         icons: [
           {
-            src: "/cell-svgrepo-com.svg",
+            src: "/pwa-192x192.svg",
             sizes: "192x192",
             type: "image/svg+xml",
             purpose: "any",
           },
           {
-            src: "/genetic-data-svgrepo-com(1).svg",
+            src: "/pwa-512x512.svg",
             sizes: "512x512",
             type: "image/svg+xml",
             purpose: "any",
           },
           {
-            src: "/gene-sequence-svgrepo-com.svg",
+            src: "/pwa-512x512.svg",
             sizes: "512x512",
             type: "image/svg+xml",
-            purpose: "any maskable",
+            purpose: "maskable",
           },
         ],
       },
       workbox: {
-        globDirectory: "build/client",
-        globPatterns: ["**/*.{js,css,html,png,svg,jpg,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,ico,png,woff2,webmanifest}"],
+        navigateFallback: "index.html",
+        navigateFallbackDenylist: [/^\/api/],
+      },
+      devOptions: {
+        // React Router dev server has no /index.html route; SW breaks navigation in dev
+        enabled: false,
       },
     }),
   ],

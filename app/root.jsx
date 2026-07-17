@@ -11,6 +11,9 @@ import "./app.css";
 import { useEffect, useState } from "react";
 
 export const links = () => [
+  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  { rel: "apple-touch-icon", href: "/pwa-192x192.svg" },
+  { rel: "manifest", href: "/manifest.webmanifest" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",
@@ -54,11 +57,24 @@ export function Layout({ children }) {
     }
   }, [darkMode]);
 
-  // Register the PWA service worker (client-only, production build)
+  // Register the PWA service worker (production / preview only)
   useEffect(() => {
+    if (import.meta.env.DEV) return;
+
     if ("serviceWorker" in navigator) {
       import("virtual:pwa-register").then(({ registerSW }) => {
-        registerSW({ immediate: true });
+        registerSW({
+          immediate: true,
+          onRegistered(registration) {
+            console.info(
+              "[PWA] Service worker registered:",
+              registration?.scope
+            );
+          },
+          onRegisterError(error) {
+            console.error("[PWA] Service worker registration failed:", error);
+          },
+        });
       });
     }
   }, []);
@@ -67,6 +83,24 @@ export function Layout({ children }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#0c0a09" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta
+          name="apple-mobile-web-app-status-bar-style"
+          content="black-translucent"
+        />
+        <meta name="apple-mobile-web-app-title" content="Collins" />
+        <meta
+          name="description"
+          content="Fine Dining. Crafted with passion. Served with love."
+        />
+
+        <link
+          rel="manifest"
+          href="/manifest.webmanifest"
+          crossOrigin="use-credentials"
+        />
         <Meta />
         <Links />
       </head>
