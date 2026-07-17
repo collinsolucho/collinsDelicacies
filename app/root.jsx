@@ -10,13 +10,6 @@ import {
 import "./app.css";
 import { useEffect, useState } from "react";
 
-import { registerSW } from "virtual:pwa-register";
-
-// Automatically register service worker and handle updates silently
-if (typeof window !== "undefined") {
-  registerSW({ immediate: true });
-}
-
 export const links = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
@@ -60,6 +53,15 @@ export function Layout({ children }) {
       localStorage.setItem("theme", "light");
     }
   }, [darkMode]);
+
+  // Register the PWA service worker (client-only, production build)
+  useEffect(() => {
+    if ("serviceWorker" in navigator) {
+      import("virtual:pwa-register").then(({ registerSW }) => {
+        registerSW({ immediate: true });
+      });
+    }
+  }, []);
   return (
     <html lang="en">
       <head>
