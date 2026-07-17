@@ -31,7 +31,7 @@ export default function Home() {
               to="/"
               className="font-serif font-black text-2xl tracking-tight text-stone-900 dark:text-stone-50"
             >
-              collins
+              DelicaCo
               <span className="text-amber-600 font-normal italic">.</span>
             </Link>
             <div className="hidden md:flex space-x-8 text-xs font-semibold tracking-widest uppercase opacity-80">
@@ -48,13 +48,13 @@ export default function Home() {
                 Menu
               </Link>
               <Link
-                to="/services"
+                to="/menu"
                 className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
               >
                 Services
               </Link>
               <Link
-                to="/offers"
+                to="/menu"
                 className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
               >
                 Offers
@@ -64,7 +64,7 @@ export default function Home() {
 
           <div>
             <Link
-              to="/contact"
+              to="/menu"
               className="border border-stone-900 dark:border-stone-100 hover:bg-stone-900 hover:text-white dark:hover:bg-stone-100 dark:hover:text-stone-950 px-5 py-2.5 rounded-full text-xs font-semibold tracking-widest uppercase transition-all duration-300"
             >
               Reserve Table
@@ -92,7 +92,7 @@ export default function Home() {
           >
             Dive into culinary{" "}
             <span className="italic font-light text-stone-500">artistry</span>{" "}
-            at Collins.
+            at DelicaCo.
           </motion.h1>
 
           <motion.p
@@ -215,14 +215,13 @@ export default function Home() {
                 Culinary Mastermind
               </span>
               <h3 className="text-3xl md:text-4xl font-serif font-bold tracking-tight text-stone-900 dark:text-stone-50">
-                Meet Chef{" "}
-                <span className="text-orange-600 italic">Collins</span>
+                Meet Chef <span className="text-orange-600 italic">JoDoe</span>
               </h3>
               <div className="w-12 h-[2px] bg-amber-600/60 mt-3" />
             </div>
 
             <p className="text-sm md:text-base font-light leading-relaxed text-stone-600 dark:text-stone-300 tracking-wide">
-              With over a decade of redefining fine dining, Chef Collins
+              With over a decade of redefining fine dining, Chef JoDoe
               orchestrates our kitchen with an unyielding commitment to premium
               local heritage and modern gastronomy. Every dish tells an
               authentic story—crafted meticulously with dynamic passion,
